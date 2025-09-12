@@ -48,4 +48,4 @@ Listener::make_listener<PlayerLanded>([this](const PlayerLanded& event) {
 
 ### Gotchas
 
-The correctness of the system depends on calling EventBus::execute(EventExecuteTime) at the right times in your main loop (e.g. POST_PHYSICS, PRE_INPUT).
+The correctness of the system depends on calling `EventBus::execute(EventExecuteTime)` at the right times in your main loop (e.g. `POST_PHYSICS`, `PRE_INPUT)`.
