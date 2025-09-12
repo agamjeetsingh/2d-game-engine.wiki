@@ -1,0 +1,1 @@
+Welcome to the 2d-platformer wiki! This wiki will describe the project's architecture and decisions in-depth.
