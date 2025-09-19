@@ -18,10 +18,6 @@ The `Scheduler` is updated with time `dt` using the `update()` method.
 
 There is a method called `cancelAllEvents()` which cancells all events. It is meant to be used mostly for debugging purposes.
 
-### Thread Safety
-
-All methods are thread-safe. Events themselves can schedule events but they shouldn't call the `update()` or `cancellAllEvents()` method as that will lead to a dead-lock.
-
 ### Example Usage
 
 ```
@@ -53,3 +49,7 @@ auto dash_snapshot_func = [this, alpha = static_cast<float>(255)](std::shared_pt
 
     dash_snapshot = Scheduler::getInstance().schedule(std::move(dash_snapshot_func), Player::DASH_FIRST_SNAPSHOT_TIME, true, 0);
 ```
+
+### Thread Safety
+
+All methods are thread-safe. Events themselves can schedule events but they shouldn't call the `update()` or `cancellAllEvents()` method as that will lead to a dead-lock.
