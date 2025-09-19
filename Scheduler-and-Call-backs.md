@@ -34,20 +34,20 @@ void SoundLoop::start() {
 ```
 // Uses both event pointer and deltaTime
 auto dash_snapshot_func = [this, alpha = static_cast<float>(255)](std::shared_ptr<ScheduledEvent> event, float deltaTime) mutable {
-        snapshot_first->setAlpha(static_cast<uint8_t>(alpha));
-        if (alpha == 255.0) {
-            snapshot_first->update();
-        }
+    snapshot_first->setAlpha(static_cast<uint8_t>(alpha));
+    if (alpha == 255.0) {
+        snapshot_first->update();
+    }
 
-        GameRender::getInstance().draw(snapshot_first, -1);
+    GameRender::getInstance().draw(snapshot_first, -1);
 
-        alpha *= std::exp(-5 * deltaTime);
-        if (alpha <= 1) {
-            event->cancel();
-        }
-    };
+    alpha *= std::exp(-5 * deltaTime);
+    if (alpha <= 1) {
+        event->cancel();
+    }
+};
 
-    dash_snapshot = Scheduler::getInstance().schedule(std::move(dash_snapshot_func), Player::DASH_FIRST_SNAPSHOT_TIME, true, 0);
+dash_snapshot = Scheduler::getInstance().schedule(std::move(dash_snapshot_func), Player::DASH_FIRST_SNAPSHOT_TIME, true, 0);
 ```
 
 ### Thread Safety
