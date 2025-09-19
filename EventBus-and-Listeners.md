@@ -1,4 +1,4 @@
-The EventBus provides a communication mechanism between different systems (e.g., Input, Physics, Scheduler). Instead of direct calls, events are emitted and dispatched to listeners at defined execution times.
+The EventBus provides a thread-safe communication mechanism between different systems (e.g., Input, Physics, Scheduler). Instead of direct calls, events are emitted and dispatched to listeners at defined execution times.
 
 ## Features
 
@@ -45,6 +45,9 @@ Listener::make_listener<PlayerLanded>([this](const PlayerLanded& event) {
     }
 }, ListenerPriority::HIGH)
 ```
+
+### Thread Safety
+It is okay for a listener to call `registerListener()` or `emit()` but it must not call the `clear()` method. The `clear()` method is not thread-safe and can only be called when no other thread is touching the EventBus. A listener can call the `execute()` method as well but it must NOT call the execution of the events with the same `EventExecuteTime` as the one being executed right now. Apart from these caveats about what a listener can call, and the `clear()` method, the class EventBus is fully thread-safe.
 
 ### Gotchas
 
