@@ -52,4 +52,4 @@ dash_snapshot = Scheduler::getInstance().schedule(std::move(dash_snapshot_func),
 
 ### Thread Safety
 
-All methods are thread-safe. Events themselves can schedule events but they shouldn't call the `update()` or `cancellAllEvents()` method as that will lead to a dead-lock.
+All methods are thread-safe. Callbacks themselves can schedule more callbacks but they shouldn't call the `update()` or `cancellAllEvents()` method as that will lead to a dead-lock.
