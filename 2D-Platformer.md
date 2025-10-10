@@ -22,9 +22,13 @@ The player is allowed to jump for `Player::JUMP_GRACE_COYOTE_TIME = 0.1` seconds
 
 ### Dashing
 
-Dashing is a special ability that the player can use which makes them a short but powerful burst of speed. A player can dash in the 8 cardinal directions: Up, Upper right, Right, Lower right, Down, Lower left, Left and Upper left. These can be done by pressing one or more of the WASD keys where W means up, D means right, S means down and A means left.
+Dashing is a special ability that the player can use which gives them a short but powerful burst of speed. A player can dash in the 8 cardinal directions: Up, Upper right, Right, Lower right, Down, Lower left, Left and Upper left. These can be done by pressing one or more of the WASD keys where W means up, D means right, S means down and A means left.
 
 When a player dashes, their overall speed is set to `Player::DASH_SPEED = 240` in the direction of the dash, unless it was already higher the moment the dash begins, in which case it is left untouched. The player's y velocity is reset just before the dash (even if it is a horizontal left/right dash) and the player doesn't experience any gravity for the duration of the dash. The player's dash lasts for `Player::DASH_SPEED_TIME = 0.2` seconds.
+
+A player's ability to dash is restored once they touch ground. This means that a player can only dash once mid-air (without the help of other objects such as dash crystals, more on this below). 
+
+Holding the dash button does not make you dash multiple times. You have to release the dash key to dash again. Additionally, there is a cooldown on dashing: `Player::DASH_COOLDOWN_TIME = 0.25` seconds.
 
 #### Determining the direction of dash
 
@@ -49,12 +53,22 @@ When a player dashes, 3 silhouettes are formed at times `Player::DASH_FIRST_SNAP
 
 ### Dash Crystals
 
+A dash crystal is a shiny flying object that restores the player's ability to dash when they touch it. It respawns in `DashCrystal::RESPAWN_TIME = 2.5` seconds when used.
+
 ### Touch Switches
 
+A collection of touch switches are like floating switches that turn white when touched. When all touch switches in a collection are touched, they turn pink.
+
 ### Swap Blocks
+
+Swap blocks move extremely quickly to their "final" position when the player dashes. After resting at that position for `SwapBlock::TIME_AT_END = 0.8` seconds, it starts slowly coming back to its starting position. It goes to its destination with the speed `SwapBlock::SWAP_SPEED = 720` and returns with the speed `SwapBlock::SWAP_RETURN_SPEED = 80`.
+
+The time the swap block takes to return depends on how far its starting and final positions are. A sound is played in a loop when it is returning (and it is the only instance of a sound loop in the project right now).
+
+### One way platforms
+
+As simple as it sounds. You can jump through the platform from below but its solid when you stand on it.
 
 ## Misc
 
 1. A player can crouch by pressing and holding S and uncrouch by releasing it. The crouched state makes the player have a smaller hitbox. Also, there is a squeezing transformation on crouch and uncrouch that gives it a bouncy and satisfying feel.
-
-## 
