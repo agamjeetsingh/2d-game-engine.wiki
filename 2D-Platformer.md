@@ -4,7 +4,7 @@ The example GIF on the README is my best attempt at recreating Celeste (a 2D pla
 
 ### Basics
 
-You can move left by pressing A and right by pressing D. Press the space bar to jump and press L to use the dash ability (more on both of these below). All key-binds can be configured in `PlayerInputHandler.h`.
+You can move left/right by pressing A/D. Press the space bar to jump and press L to use the dash ability (more on both of these below). All key-binds can be configured in `PlayerInputHandler.h`.
 
 ### Left/Right movement
 
