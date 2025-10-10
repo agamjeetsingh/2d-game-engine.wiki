@@ -57,7 +57,7 @@ A dash crystal is a shiny flying object that restores the player's ability to da
 
 ### Touch Switches
 
-A collection of touch switches are like floating switches that turn white when touched. When all touch switches in a collection are touched, they turn pink.
+A collection of touch switches are floating switches that are activated and turn white when touched. When all touch switches in a collection are touched, they are completely activated, and all turn pink. This is meant to active something like a door but I haven't implemented that yet.
 
 ### Swap Blocks
 
