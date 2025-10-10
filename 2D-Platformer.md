@@ -71,6 +71,28 @@ As simple as it sounds. You can jump through the platform from below but its sol
 
 ## Misc
 
+### Player's sprite state management
+
+This is handled by a big if-else block. I really tried to use something better like a finite state machine but it doesn't work out very cleanly.
+
+```
+if (player.sprite_state != PlayerSpriteState::Dead && !player.isCrouching()) {
+    if (player.ability_dash.isPerforming()) {
+        player.sprite_state = PlayerSpriteState::Dashing;
+    } else {
+        if (!player.isOnGround()) {
+            player.sprite_state = PlayerSpriteState::Falling;
+        } else {
+            if (moveSomewhere) {
+                player.sprite_state = PlayerSpriteState::Running;
+            } else {
+                player.sprite_state = PlayerSpriteState::GroundIdle;
+            }
+        }
+    }
+}
+```
+
 ### Falling
 
 A player's y velocity is always affected by gravity: `Player::GRAVITY = 900`. The player doesn't keep accelerating while falling. Their downward y velocity is capped by `PhysicsObject::MAX_FALL = 240`.
