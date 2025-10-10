@@ -71,6 +71,22 @@ As simple as it sounds. You can jump through the platform from below but its sol
 
 ## Misc
 
-1. A player can crouch by pressing and holding S and uncrouch by releasing it. The crouched state makes the player have a smaller hitbox. Also, there is a squeezing transformation on crouch and uncrouch that gives it a bouncy and satisfying feel.
+### Falling
 
-2. A player can die if they touch a kill zone. Pressing P kills the player any time. The key is only meant for debugging purposes though.
+A player's y velocity is always affected by gravity: `Player::GRAVITY = 900`. The player doesn't keep accelerating while falling. Their downward y velocity is capped by `PhysicsObject::MAX_FALL = 240`.
+
+### Crouching
+
+A player can crouch by pressing and holding S and uncrouch by releasing it. The crouched state makes the player have a smaller hitbox. Also, there is a squeezing transformation on crouch and uncrouch that gives it a bouncy and satisfying feel.
+
+### Player death
+
+A player can die if they touch a kill zone. Pressing P kills the player any time. The key is only meant for debugging purposes though.
+
+### Screen Shake
+
+The screen shakes on important events to make the game feel responsive. It screen shakes when: a player dashes or collects a dash crystal.
+
+### Player Squeezing
+
+In certain situations, the player is given a squeeze-unsqueeze effect where their sprite is transformed smoothly. This is used when a player lands with velocity `PhysicsObject::MAX_FALL = 240`, or when the player jumps, or when the player crouches/uncrouches.
