@@ -72,3 +72,5 @@ As simple as it sounds. You can jump through the platform from below but its sol
 ## Misc
 
 1. A player can crouch by pressing and holding S and uncrouch by releasing it. The crouched state makes the player have a smaller hitbox. Also, there is a squeezing transformation on crouch and uncrouch that gives it a bouncy and satisfying feel.
+
+2. A player can die if they touch a kill zone. Pressing P kills the player any time. The key is only meant for debugging purposes though.
