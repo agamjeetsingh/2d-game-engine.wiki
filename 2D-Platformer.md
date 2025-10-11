@@ -53,7 +53,7 @@ When a player dashes, 3 silhouettes are formed at times `Player::DASH_FIRST_SNAP
 
 ### Dash Crystals
 
-A dash crystal is a shiny flying object that restores the player's ability to dash when they touch it. It respawns in `DashCrystal::RESPAWN_TIME = 2.5` seconds when used.
+A dash crystal is a shiny floating object that restores the player's ability to dash when they touch it. It respawns in `DashCrystal::RESPAWN_TIME = 2.5` seconds when used.
 
 ### Touch Switches
 
